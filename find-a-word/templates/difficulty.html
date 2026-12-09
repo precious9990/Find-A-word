@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Choose Difficulty{% endblock %}
+{% block page_title %}Choose Your Difficulty{% endblock %}
+{% block page_sub %}Select a challenge that matches your skill level.{% endblock %}
+{% block content_class %}content-center{% endblock %}
+
+{% block content %}
+{% if active %}
+<div class="resume-note">
+  <span>{{ icon('timer', 16) }} You have a <strong>{{ active.difficulty|capitalize }}</strong> game in progress.</span>
+  <a class="btn btn-soft btn-sm" href="{{ url_for('game_page', game_id=active.id) }}">Resume game</a>
+</div>
+{% endif %}
+<div class="diff-grid">
+  {% for d in difficulties %}
+  <form class="diff-card tone-{{ d.tone }}" method="post" action="{{ url_for('start_game') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="difficulty" value="{{ d.key }}">
+    <div class="diff-top">
+      <span class="tile-icon">{{ icon(d.icon, 20) }}</span>
+      <span class="pill pill-{{ d.tone }}">{{ d.level_name }}</span>
+    </div>
+    <h2>{{ d.label }} Level</h2>
+    <p class="muted">{{ d.blurb }}</p>
+    <dl class="mini-stats">
+      <div><dt>Grid Size</dt><dd>{{ d.grid }} × {{ d.grid }}</dd></div>
+      <div><dt>Word Length</dt><dd>{{ d.min_len }}–{{ d.max_len }} Letters</dd></div>
+      <div><dt>Time Limit</dt><dd>{{ d.time|mmss }}</dd></div>
+      <div><dt>Hint Allowance</dt><dd>{{ d.hints }} Hint{{ 's' if d.hints != 1 }}</dd></div>
+    </dl>
+    <button class="btn btn-start start-{{ d.tone }}" type="submit">
+      {{ icon('play', 13) }} Start {{ d.label }} Game
+    </button>
+  </form>
+  {% endfor %}
+</div>
+{% endblock %}

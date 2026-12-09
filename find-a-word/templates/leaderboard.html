@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Leaderboard{% endblock %}
+{% block page_title %}Global Leaderboard{% endblock %}
+{% block page_sub %}Top vocabulary challengers ranked by total points{% endblock %}
+
+{% block topbar_actions %}
+<div class="segmented" role="tablist" aria-label="Time period">
+  {% for key, label in [('daily', 'Daily'), ('weekly', 'Weekly'), ('all', 'All Time')] %}
+  <a href="{{ url_for('leaderboard', period=key) }}" role="tab"
+     class="{{ 'active' if period == key }}" aria-selected="{{ 'true' if period == key else 'false' }}">{{ label }}</a>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block content %}
+{% if not top3 %}
+<section class="card empty-state">
+  <span class="tile-icon">{{ icon('trophy', 22) }}</span>
+  <h2>No scores yet</h2>
+  <p class="muted">Nobody has finished a game {{ {'daily': 'today', 'weekly': 'this week', 'all': 'yet'}[period] }}. Be the first on the board!</p>
+  <a class="btn btn-primary" href="{{ url_for('play') }}">{{ icon('play', 13) }} Play Game</a>
+</section>
+{% else %}
+<section class="podium">
+  {% for r in top3 %}
+  <article class="pod {{ 'is-me' if r.is_me }} {{ 'pod-first' if r.rank == 1 }}">
+    {% if r.is_me %}
+      <span class="avatar av-{{ r.id % 5 }}">{{ r.full_name|initials }}</span>
+    {% else %}
+      <span class="rank-badge">#{{ r.rank }}</span>
+    {% endif %}
+    <div class="pod-copy">
+      <strong>{{ r.username }}</strong>
+      <small>{% if r.is_me %}Your Rank #{{ r.rank }} · {{ r.games }} game{{ 's' if r.games != 1 }}
+        {% else %}{{ r.games }} game{{ 's' if r.games != 1 }} · {{ r.badge_name }}{% endif %}</small>
+    </div>
+    <span class="pod-score mono">{{ r.total|num }}</span>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="card table-card">
+  <div class="table-scroll">
+    <table class="board-table">
+      <thead><tr><th>Rank</th><th>Player</th><th>Games Played</th><th>Badge</th><th class="right">Total Score</th></tr></thead>
+      <tbody>
+        {% for r in table %}
+        <tr class="{{ 'row-me' if r.is_me }}">
+          <td class="rank">#{{ r.rank }}</td>
+          <td class="player">{{ r.username }}{% if r.is_me %} (You){% endif %}</td>
+          <td>{{ r.games }}</td>
+          <td><span class="pill pill-badge-{{ r.badge_tone }}">{{ r.badge_name }}</span></td>
+          <td class="right score">{{ r.total|num }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}My Achievements{% endblock %}
+{% block page_title %}My Achievements{% endblock %}
+{% block page_sub %}{{ done }} of {{ total }} milestone badges unlocked{% endblock %}
+
+{% block content %}
+<section class="progress-hero">
+  <div>
+    <h2>Achievement Progress</h2>
+    <p>Unlock badges by completing rounds, building streaks, and mastering hard grids.</p>
+  </div>
+  <div class="progress-hero-bar">
+    <div class="bar bar-dark" role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
+      <span style="width: {{ percent }}%"></span>
+    </div>
+    <strong>{{ percent }}%</strong>
+  </div>
+</section>
+
+<section class="ach-grid">
+  {% for a in items %}
+  <article class="ach-card {{ 'is-unlocked' if a.unlocked }}">
+    <div class="ach-top">
+      <span class="tile-icon tone-{{ a.tone if a.unlocked else 'purple' }}">{{ icon(a.icon, 20) }}</span>
+      <span class="pill {{ 'pill-green' if a.unlocked else 'pill-grey' }}">{{ 'Unlocked' if a.unlocked else 'Locked' }}</span>
+    </div>
+    <h3>{{ a.name }}</h3>
+    <p class="muted">{{ a.desc }}</p>
+    <div class="ach-progress">
+      <div class="ach-progress-label"><span>{{ 'Completed' if a.unlocked else 'In Progress' }}</span>
+        <span>{{ a.current|num }} / {{ a.target|num }}</span></div>
+      <div class="bar {{ 'bar-green' if a.unlocked else 'bar-purple' }}" role="progressbar"
+           aria-valuenow="{{ a.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ a.percent }}%"></span></div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

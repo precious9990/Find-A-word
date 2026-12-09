@@ -1,0 +1,24 @@
+{% extends 'auth_base.html' %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<h1 class="auth-title">Create your account</h1>
+<p class="muted">Pick a username and start finding words.</p>
+<form method="post" class="form-stack" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% macro field(name, label, type='text', autocomplete='off', placeholder='') %}
+  <div class="field">
+    <label for="{{ name }}">{{ label }}</label>
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" autocomplete="{{ autocomplete }}"
+           placeholder="{{ placeholder }}" value="{{ values.get(name, '') if type != 'password' else '' }}"
+           class="{{ 'has-error' if errors.get(name) }}" required>
+    {% if errors.get(name) %}<p class="field-error">{{ errors[name] }}</p>{% endif %}
+  </div>
+  {% endmacro %}
+  {{ field('full_name', 'Full name', autocomplete='name') }}
+  {{ field('username', 'Username', autocomplete='username') }}
+  {{ field('email', 'Email address', 'email', 'email') }}
+  {{ field('password', 'Password', 'password', 'new-password', 'Minimum 8 characters') }}
+  <button class="btn btn-primary btn-block btn-lg" type="submit">Create account</button>
+</form>
+<p class="auth-alt">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}

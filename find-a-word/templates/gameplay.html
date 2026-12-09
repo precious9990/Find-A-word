@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Word Puzzle{% endblock %}
+
+{% block topbar %}
+<header class="topbar game-top">
+  <div class="game-top-row">
+    <span class="pill pill-primary">{{ cfg.label }} · {{ cfg.grid }} × {{ cfg.grid }}</span>
+    <span class="muted small">Find the hidden words by selecting letters from the grid.</span>
+  </div>
+  <div class="game-top-row">
+    <div class="chip chip-timer" id="timer-chip">{{ icon('timer', 16) }}<span id="timer" class="mono">--:--</span></div>
+    <div class="chip chip-score">{{ icon('star', 16) }}<span id="score" class="mono">0</span></div>
+    <div class="chip chip-found">{{ icon('check-circle', 16) }}<span id="found-count" class="mono">0 / {{ game.words_total }}</span></div>
+    <button class="btn btn-soft btn-sm" type="button" id="btn-pause">{{ icon('pause', 14) }}<span>Pause Game</span></button>
+    <button class="btn btn-danger-soft btn-sm" type="button" id="btn-exit">{{ icon('log-out', 14) }}<span>Exit Game</span></button>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="game-layout" id="game-root" data-game-id="{{ game.id }}">
+  <section class="card board-card">
+    <div class="banner banner-info" id="banner" role="status">
+      <span id="banner-icon">{{ icon('lightbulb', 16) }}</span>
+      <span id="banner-text">Click or drag across letters in a straight line, then press Submit Word.</span>
+      <span class="banner-streak" id="banner-streak" hidden></span>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="grid" role="grid" aria-label="Word search grid" style="--n: {{ cfg.grid }}"></div>
+      <div class="pause-overlay" id="pause-overlay" hidden>
+        <div>
+          <span class="tile-icon">{{ icon('pause', 22) }}</span>
+          <h2>Game Paused</h2>
+          <p class="muted">The grid is hidden and your timer is stopped.</p>
+          <button class="btn btn-primary" type="button" id="btn-resume">{{ icon('play', 13) }} Resume Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="selection-bar">
+      <div>
+        <span class="eyebrow">Current Selection</span>
+        <div class="selection-word mono" id="selection-word">—</div>
+      </div>
+      <div class="selection-actions">
+        <button class="btn btn-outline" type="button" id="btn-clear">Clear Selection</button>
+        <button class="btn btn-primary" type="button" id="btn-submit" disabled>Submit Word</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="game-side">
+    <section class="card">
+      <div class="card-head">
+        <h2>Words to Find</h2>
+        <span class="muted small" id="word-count">{{ game.words_total }} Target Words</span>
+      </div>
+      <ul class="word-list" id="word-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Hints &amp; Controls</h2>
+      <button class="btn-hint" type="button" id="btn-hint">
+        <span>{{ icon('lightbulb', 16) }} Use Hint</span>
+        <small id="hint-left">{{ cfg.hints }} remaining</small>
+      </button>
+      <div class="control-row">
+        <button class="btn btn-outline btn-sm" type="button" id="btn-restart">{{ icon('rotate-ccw', 14) }} Restart</button>
+        <button class="btn btn-outline btn-sm" type="button" id="btn-difficulty">{{ icon('sliders', 14) }} Difficulty</button>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<dialog class="modal" id="confirm-dialog">
+  <form method="dialog">
+    <h2 id="confirm-title">Leave this game?</h2>
+    <p class="muted" id="confirm-text">Your progress in this round will be lost.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" value="cancel">Keep Playing</button>
+      <button class="btn btn-danger-solid" value="confirm" id="confirm-ok">Leave Game</button>
+    </div>
+  </form>
+</dialog>
+<noscript><p class="banner banner-error">JavaScript is required to play.</p></noscript>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/game.js') }}"></script>{% endblock %}

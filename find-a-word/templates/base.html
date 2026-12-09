@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="{{ current_user.theme if current_user else 'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{% endblock %} · Find A Word</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-sound="{{ 1 if current_user and current_user.sound_effects else 0 }}">
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">{{ icon('layout-grid', 18) }}</span>
+      <span class="brand-name">Find A Word</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {% set nav_items = [
+        ('Dashboard', 'layout-grid', 'dashboard', ['dashboard']),
+        ('Play Game', 'gamepad', 'play', ['play', 'game_page', 'results']),
+        ('My Achievements', 'trophy', 'achievements_page', ['achievements_page']),
+        ('Leaderboard', 'bar-chart', 'leaderboard', ['leaderboard']),
+        ('My Profile', 'user', 'profile', ['profile']),
+        ('Settings', 'settings', 'settings', ['settings']),
+      ] %}
+      {% for label, ico, endpoint, group in nav_items %}
+        <a class="nav-link {{ 'active' if request.endpoint in group }}" href="{{ url_for(endpoint) }}"
+           {% if request.endpoint in group %}aria-current="page"{% endif %}>
+          {{ icon(ico, 17) }}<span>{{ label }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+    <form class="sidebar-foot" method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="nav-link" type="submit">{{ icon('log-out', 17) }}<span>Logout</span></button>
+    </form>
+  </aside>
+
+  <main class="main">
+    {% block topbar %}
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>{% block page_title %}{% endblock %}</h1>
+        <p>{% block page_sub %}{% endblock %}</p>
+      </div>
+      <div class="topbar-actions">{% block topbar_actions %}{% include '_userchip.html' %}{% endblock %}</div>
+    </header>
+    {% endblock %}
+    <div class="content {% block content_class %}{% endblock %}">{% block content %}{% endblock %}</div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

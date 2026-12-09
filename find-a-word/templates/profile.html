@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block page_sub %}Personal player identity and lifetime performance{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-primary" href="{{ url_for('settings') }}">{{ icon('pencil', 14) }} Edit Profile</a>
+{% endblock %}
+
+{% block content %}
+<section class="card profile-card">
+  <span class="avatar avatar-xl av-{{ current_user.id % 5 }}">{{ me.initials }}</span>
+  <div class="profile-id">
+    <div class="profile-name">
+      <h2>{{ current_user.full_name }}</h2>
+      <span class="pill pill-primary">Level {{ me.level }}</span>
+    </div>
+    <div class="profile-handle">@{{ current_user.username }}</div>
+    <div class="muted small">{{ current_user.email }} · Joined {{ current_user.created_at|pretty_date }}</div>
+  </div>
+  <div class="profile-links">
+    <a class="btn btn-soft btn-sm" href="{{ url_for('achievements_page') }}">Vocabulary Hub</a>
+    <a class="btn btn-soft btn-sm" href="{{ feedback_url }}">Submit Feedback</a>
+  </div>
+</section>
+
+<section class="stats4">
+  <div class="stat-card"><span class="stat-label">Total Score</span><strong class="stat-big">{{ stats.total_score|num }}</strong></div>
+  <div class="stat-card"><span class="stat-label">Games Played</span><strong class="stat-big">{{ stats.games_played|num }}</strong></div>
+  <div class="stat-card"><span class="stat-label">Words Discovered</span><strong class="stat-big stat-green">{{ stats.words_found|num }}</strong></div>
+  <div class="stat-card"><span class="stat-label">Best Score</span><strong class="stat-big stat-purple">{{ stats.best_score|num }}</strong></div>
+</section>
+{% endblock %}

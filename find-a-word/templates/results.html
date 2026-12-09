@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Game Results{% endblock %}
+{% block page_title %}Game Results{% endblock %}
+{% block page_sub %}Round summary and earned rewards{% endblock %}
+{% block content_class %}content-center{% endblock %}
+
+{% block content %}
+{% set won = game.status == 'completed' %}
+<div class="result-wrap">
+  <section class="result-hero">
+    <span class="tile-icon tile-xl {{ 'tone-green' if won else 'tone-amber' }}">{{ icon('trophy' if won else 'clock', 30) }}</span>
+    <div class="result-copy">
+      <span class="pill pill-primary">{{ cfg.label }} Level {{ 'Completed' if won else 'Ended' }}</span>
+      <h2>{{ 'Game Completed!' if won else "Time's Up!" }}</h2>
+      <p>
+        {% if won %}You found every hidden word with {{ remaining }} second{{ 's' if remaining != 1 }} remaining.
+        {% else %}You found {{ game.words_found }} of {{ game.words_total }} words before the clock ran out.{% endif %}
+      </p>
+    </div>
+    <div class="final-score">
+      <span class="eyebrow">Final Score</span>
+      <strong class="mono" id="final-score" data-value="{{ game.score }}">{{ game.score|num }}</strong>
+    </div>
+  </section>
+
+  <section class="stats4">
+    <div class="stat-card"><span class="stat-label">Difficulty Played</span>
+      <strong class="stat-purple">{{ cfg.label }} ({{ cfg.grid }} × {{ cfg.grid }})</strong></div>
+    <div class="stat-card"><span class="stat-label">Time Taken</span>
+      <strong class="mono">{{ game.time_taken|mmss }}</strong></div>
+    <div class="stat-card"><span class="stat-label">Words Found</span>
+      <strong class="stat-green">{{ game.words_found }} / {{ game.words_total }}</strong></div>
+    <div class="stat-card"><span class="stat-label">Accuracy</span>
+      <strong>{{ accuracy }}%</strong></div>
+  </section>
+
+  {% for a in new_ach %}
+  <section class="unlock-card">
+    <span class="tile-icon tone-{{ a.tone }}">{{ icon(a.icon, 20) }}</span>
+    <div class="unlock-copy">
+      <span class="pill pill-green">Newly Unlocked Achievement</span>
+      <h3>{{ a.name }} — {{ a.desc.rstrip('.') }}</h3>
+      <p class="muted small">Bonus +{{ xp_bonus }} XP awarded to your player profile.</p>
+    </div>
+    <a class="btn btn-soft btn-sm" href="{{ url_for('achievements_page') }}">View All Badges</a>
+  </section>
+  {% endfor %}
+
+  <div class="result-actions">
+    <form method="post" action="{{ url_for('start_game') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="difficulty" value="{{ game.difficulty }}">
+      <button class="btn btn-primary" type="submit">{{ icon('rotate-ccw', 14) }} Play Again</button>
+    </form>
+    <a class="btn btn-soft" href="{{ url_for('play') }}">{{ icon('sliders', 14) }} Try Another Level</a>
+    <a class="btn btn-outline" href="{{ url_for('dashboard') }}">{{ icon('layout-grid', 14) }} Return to Dashboard</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/results.js') }}"></script>{% endblock %}

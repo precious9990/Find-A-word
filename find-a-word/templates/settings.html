@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Player Settings{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block page_sub %}Manage your account, security, audio, and theme preferences{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary" type="submit" form="settings-form" id="save-btn">{{ icon('save', 14) }} Save Changes</button>
+{% endblock %}
+
+{% block content %}
+<form id="settings-form" class="settings-grid" novalidate>
+  <section class="card">
+    <h2>Account Settings</h2>
+    <div class="field">
+      <label for="full_name">Full Name</label>
+      <input id="full_name" name="full_name" value="{{ current_user.full_name }}" autocomplete="name">
+      <p class="field-error" data-error-for="full_name"></p>
+    </div>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" value="{{ current_user.username }}" autocomplete="username">
+      <p class="field-error" data-error-for="username"></p>
+    </div>
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" value="{{ current_user.email }}" autocomplete="email">
+      <p class="field-error" data-error-for="email"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Change Password</h2>
+    <div class="field">
+      <label for="current_password">Current Password</label>
+      <input id="current_password" name="current_password" type="password" autocomplete="current-password" placeholder="••••••••">
+      <p class="field-error" data-error-for="current_password"></p>
+    </div>
+    <div class="field">
+      <label for="new_password">New Password</label>
+      <input id="new_password" name="new_password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters">
+      <p class="field-error" data-error-for="new_password"></p>
+    </div>
+    <div class="field">
+      <label for="confirm_password">Confirm New Password</label>
+      <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Re-enter new password">
+      <p class="field-error" data-error-for="confirm_password"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Notifications &amp; Sound</h2>
+    <div class="check-list">
+      {% for name, label in [('notify_daily', 'Daily Word Challenge Reminders'),
+                             ('sound_effects', 'Tile Click & Victory Sound Effects'),
+                             ('notify_rank', 'Leaderboard Rank Alerts')] %}
+      <label class="check-row">
+        <span>{{ label }}</span>
+        <input type="checkbox" name="{{ name }}" {{ 'checked' if current_user[name] }}>
+        <span class="box">{{ icon('check', 12) }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Theme Preferences</h2>
+    <div class="theme-options">
+      {% for value, label in [('light', 'Lavender Light'), ('dark', 'Deep Navy Dark')] %}
+      <label class="theme-opt">
+        <input type="radio" name="theme" value="{{ value }}" {{ 'checked' if current_user.theme == value }}>
+        <span class="radio"></span><span>{{ label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+</form>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

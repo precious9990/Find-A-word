@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_sub %}Welcome back, {{ current_user.full_name.split()[0] }}.{% endblock %}
+
+{# Placeholder dashboard so the sidebar link works. Replace with the team's real dashboard. #}
+{% block content %}
+<section class="stats4">
+  <div class="stat-card"><span class="stat-label">Total Score</span><strong class="stat-big">{{ me.stats.total_score|num }}</strong></div>
+  <div class="stat-card"><span class="stat-label">Games Played</span><strong class="stat-big">{{ me.stats.games_played|num }}</strong></div>
+  <div class="stat-card"><span class="stat-label">Words Discovered</span><strong class="stat-big stat-green">{{ me.stats.words_found|num }}</strong></div>
+  <div class="stat-card"><span class="stat-label">Level</span><strong class="stat-big stat-purple">{{ me.level }} · {{ me.title }}</strong></div>
+</section>
+
+<section class="card dash-cta">
+  <div>
+    <h2>Ready for your next puzzle?</h2>
+    <p class="muted">Pick a difficulty and hunt down the hidden words before the clock runs out.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('play') }}">{{ icon('play', 13) }} Play Game</a>
+</section>
+
+<section class="card table-card">
+  <div class="card-head"><h2>Recent Games</h2></div>
+  {% if recent %}
+  <div class="table-scroll">
+    <table class="board-table">
+      <thead><tr><th>Difficulty</th><th>Words</th><th>Time</th><th class="right">Score</th><th></th></tr></thead>
+      <tbody>
+        {% for gm in recent %}
+        <tr>
+          <td class="player">{{ gm.difficulty|capitalize }}</td>
+          <td>{{ gm.words_found }} / {{ gm.words_total }}</td>
+          <td class="mono">{{ gm.time_taken|mmss }}</td>
+          <td class="right score">{{ gm.score|num }}</td>
+          <td class="right"><a href="{{ url_for('results', game_id=gm.id) }}">Details</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted pad">No games yet. Your finished rounds will show up here.</p>
+  {% endif %}
+</section>
+{% endblock %}

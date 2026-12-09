@@ -1,0 +1,10 @@
+<button class="icon-btn" type="button" id="bell" aria-label="Notifications">
+  {{ icon('bell', 17) }}<span class="dot"></span>
+</button>
+<a class="user-chip" href="{{ url_for('profile') }}">
+  <span class="avatar av-{{ current_user.id % 5 }}" id="chip-avatar">{{ me.initials }}</span>
+  <span class="user-meta">
+    <strong id="chip-name">{{ current_user.username }}</strong>
+    <small>Level {{ me.level }} {{ me.title }}</small>
+  </span>
+</a>
