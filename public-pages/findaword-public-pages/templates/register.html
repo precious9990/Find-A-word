@@ -1,0 +1,75 @@
+{% extends 'public_base.html' %}
+{% block title %}Sign Up — Find A Word{% endblock %}
+{% block description %}Create your Find A Word player account to track scores, earn badges, and climb the global leaderboard.{% endblock %}
+{% block content %}
+<main class="auth-section">
+    <div class="auth-card auth-card-wide">
+      <div class="auth-header">
+        <div class="icon-box icon-box-lg icon-purple" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="19" x2="19" y1="8" y2="14"></line>
+            <line x1="22" x2="16" y1="11" y2="11"></line>
+          </svg>
+        </div>
+        <h1 class="auth-title">Create Your Player Account</h1>
+        <p class="auth-subtitle">Track scores, earn badges, and climb the global leaderboard.</p>
+      </div>
+
+      <div class="alert alert-error{{ ' is-visible' if errors }}" id="signup-error" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div id="signup-error-text">Please fix the errors below.</div>
+      </div>
+
+      <form id="signup-form" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="signup-fullname">Full Name</label>
+            <input class="form-control" type="text" id="signup-fullname" name="full_name" value="{{ values.get('full_name', '') }}" placeholder="Maya Lin" autocomplete="name" required />
+            <div class="field-error{{ ' is-visible' if errors.get('full_name') }}" id="signup-fullname-error">{{ errors.get('full_name', '') }}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-username">Username</label>
+            <input class="form-control" type="text" id="signup-username" name="username" value="{{ values.get('username', '') }}" placeholder="MayaLin_Edu" autocomplete="username" required />
+            <div class="field-error{{ ' is-visible' if errors.get('username') }}" id="signup-username-error">{{ errors.get('username', '') }}</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email Address</label>
+          <input class="form-control" type="email" id="signup-email" name="email" value="{{ values.get('email', '') }}" placeholder="maya.lin@example.com" autocomplete="email" required />
+          <div class="field-error{{ ' is-visible' if errors.get('email') }}" id="signup-email-error">{{ errors.get('email', '') }}</div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <input class="form-control" type="password" id="signup-password" name="password" placeholder="Min. 8 characters" autocomplete="new-password" required />
+            <div class="field-error{{ ' is-visible' if errors.get('password') }}" id="signup-password-error">{{ errors.get('password', '') }}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm">Confirm Password</label>
+            <input class="form-control" type="password" id="signup-confirm" name="confirm" placeholder="Re-enter password" autocomplete="new-password" required />
+            <div class="field-error{{ ' is-visible' if errors.get('confirm') }}" id="signup-confirm-error">{{ errors.get('confirm', '') }}</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 6px;">Register</button>
+      </form>
+
+      <hr class="auth-divider" />
+
+      <div class="auth-footer">
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>
+      </div>
+    </div>
+  </main>
+{% endblock %}

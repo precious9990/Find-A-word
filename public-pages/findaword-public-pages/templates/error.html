@@ -1,0 +1,8 @@
+{% extends 'public_base.html' %}
+{% block title %}{{ code }} · Find A Word{% endblock %}
+{% block content %}
+<main class="auth-section"><div class="auth-card" style="text-align:center">
+  <h1 class="auth-title">{{ code }}</h1><p class="auth-subtitle">{{ message }}</p><br>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">Back to home</a>
+</div></main>
+{% endblock %}

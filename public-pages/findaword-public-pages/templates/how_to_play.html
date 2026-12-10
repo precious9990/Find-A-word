@@ -1,0 +1,173 @@
+{% extends 'public_base.html' %}
+{% block title %}How to Play — Find A Word{% endblock %}
+{% block description %}Learn how to spot hidden words, build combo streaks, use hints wisely, and earn top scores across Easy, Medium, and Hard puzzle grids.{% endblock %}
+{% block content %}
+<main>
+    <!-- Hero Section -->
+    <section class="hero-dark hero-dark-compact">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill pill-dark-purple">Player Guide</span>
+          <h1 class="hero-title hero-title-md">How to Play Find A Word</h1>
+          <p class="hero-subtitle">
+            Learn how to spot hidden words, build combo streaks, use hints wisely, and earn top scores across Easy, Medium, and Hard puzzle grids.
+          </p>
+        </div>
+
+        <!-- Example Selection Card -->
+        <div class="puzzle-card">
+          <div class="puzzle-card-header">
+            <span class="puzzle-grid-label" style="color: #A78BFA; font-weight: 600;">Example Selection</span>
+            <span class="puzzle-pts mono">WORD (+100 pts)</span>
+          </div>
+
+          <div class="letter-grid letter-grid-4" role="grid" aria-label="Example word selection">
+            <div class="letter-tile is-purple" role="gridcell">W</div>
+            <div class="letter-tile is-purple" role="gridcell">O</div>
+            <div class="letter-tile is-purple" role="gridcell">R</div>
+            <div class="letter-tile is-purple" role="gridcell">D</div>
+
+            <div class="letter-tile" role="gridcell">M</div>
+            <div class="letter-tile" role="gridcell">A</div>
+            <div class="letter-tile" role="gridcell">T</div>
+            <div class="letter-tile" role="gridcell">P</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Step Cards Section -->
+    <section class="howto-steps-section section-lavender">
+      <div class="container">
+        <div class="grid-4">
+          <article class="card">
+            <span class="icon-box icon-purple" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="2" y1="14" x2="6" y2="14"></line>
+                <line x1="10" y1="8" x2="14" y2="8"></line>
+                <line x1="18" y1="16" x2="22" y2="16"></line>
+              </svg>
+            </span>
+            <h2 class="step-card-title">1. Pick Your Difficulty</h2>
+            <p class="step-card-desc">
+              Start with Easy (5 &times; 5), Medium (8 &times; 8), or Hard (10 &times; 10) depending on the grid size and vocabulary challenge you want.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon-box icon-purple" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+              </svg>
+            </span>
+            <h2 class="step-card-title">2. Select Letter Tiles</h2>
+            <p class="step-card-desc">
+              Click or tap letters in the grid to form hidden target words. Selected tiles glow royal purple in your current word bar.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon-box icon-amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+              </svg>
+            </span>
+            <h2 class="step-card-title">3. Submit &amp; Use Hints</h2>
+            <p class="step-card-desc">
+              Press Submit Word to lock in a match. Stuck on a tough word? Click Hint to reveal a clue or highlight its starting tile.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon-box icon-green" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </span>
+            <h2 class="step-card-title">4. Earn Points &amp; Badges</h2>
+            <p class="step-card-desc">
+              Finish before the countdown timer hits zero to earn accuracy bonuses, unlock achievements, and rank up on the leaderboard.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Difficulty & Scoring Rules + Ready to Play -->
+    <section class="howto-rules-section section-lavender">
+      <div class="container split-rules">
+        <div class="card">
+          <h2 class="rules-title">Difficulty &amp; Scoring Rules</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Grid</th>
+                  <th>Time</th>
+                  <th>Hints</th>
+                  <th class="col-right">Pts / Word</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pill pill-green">Easy</span></td>
+                  <td class="mono">5 &times; 5</td>
+                  <td class="mono">05:00</td>
+                  <td class="mono">5</td>
+                  <td class="score-cell">100</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-purple">Medium</span></td>
+                  <td class="mono">8 &times; 8</td>
+                  <td class="mono">03:30</td>
+                  <td class="mono">3</td>
+                  <td class="score-cell">180</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-amber">Hard</span></td>
+                  <td class="mono">10 &times; 10</td>
+                  <td class="mono">02:30</td>
+                  <td class="mono">1</td>
+                  <td class="score-cell">300</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card card-highlight">
+          <h2 class="card-heading" style="font-size: 20px;">Ready to Play?</h2>
+          <p class="ready-card-desc">
+            Jump straight into a practice round or sign up to save your scores, track vocabulary growth, and unlock badges.
+          </p>
+          <div class="ready-actions">
+            <a href="/play" class="btn btn-primary btn-block" data-play-trigger="medium">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              Play Now
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-soft btn-block">Create Free Account</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+{% endblock %}

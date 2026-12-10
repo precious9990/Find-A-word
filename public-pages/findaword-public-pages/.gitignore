@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# App data (created on first run)
+instance/
+
+# Environment / editor
+.env
+.DS_Store
+.vscode/

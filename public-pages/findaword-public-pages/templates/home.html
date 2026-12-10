@@ -1,0 +1,353 @@
+{% extends 'public_base.html' %}
+{% block title %}Find A Word — Discover Words. Challenge Your Mind.{% endblock %}
+{% block description %}An interactive educational word-finding game designed to build vocabulary, spelling accuracy, and focus across every skill level.{% endblock %}
+{% block content %}
+<main>
+    <!-- Hero Section -->
+    <section class="hero-dark">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill pill-dark-purple">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+            Educational Word Puzzle Platform
+          </span>
+
+          <h1 class="hero-title">Discover Words. Challenge Your Mind.</h1>
+
+          <p class="hero-subtitle">
+            Improve your vocabulary, challenge your mind, and discover new words while having fun. Race the clock across dynamic letter grids tailored to your skill level.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/play" class="btn btn-primary btn-lg" data-play-trigger="medium">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              Play Now
+            </a>
+            <a href="{{ url_for('how_to_play') }}" class="btn btn-dark-ghost btn-lg">How to Play</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-value mono">12,400+</div>
+              <div class="hero-metric-label">Curated Words</div>
+            </div>
+            <div>
+              <div class="hero-metric-value is-purple">3 Tiers</div>
+              <div class="hero-metric-label">Easy to Hard</div>
+            </div>
+            <div>
+              <div class="hero-metric-value mono">45k+</div>
+              <div class="hero-metric-label">Rounds Played</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample 5x5 Letter Grid Card -->
+        <div class="puzzle-card" aria-label="Interactive sample word puzzle grid">
+          <div class="puzzle-card-header">
+            <div class="puzzle-card-meta">
+              <span class="pill pill-dark-purple">Sample Puzzle</span>
+              <span class="puzzle-grid-label">5 &times; 5 Grid</span>
+            </div>
+            <span class="puzzle-pts mono">+240 PTS</span>
+          </div>
+
+          <div class="letter-grid letter-grid-5" role="grid" aria-label="5 by 5 sample word search grid">
+            <!-- Row 1: FOCUS (Purple) -->
+            <div class="letter-tile is-purple" role="gridcell">F</div>
+            <div class="letter-tile is-purple" role="gridcell">O</div>
+            <div class="letter-tile is-purple" role="gridcell">C</div>
+            <div class="letter-tile is-purple" role="gridcell">U</div>
+            <div class="letter-tile is-purple" role="gridcell">S</div>
+
+            <!-- Row 2: M W(green) R T E -->
+            <div class="letter-tile" role="gridcell">M</div>
+            <div class="letter-tile is-green" role="gridcell">W</div>
+            <div class="letter-tile" role="gridcell">R</div>
+            <div class="letter-tile" role="gridcell">T</div>
+            <div class="letter-tile" role="gridcell">E</div>
+
+            <!-- Row 3: B O(green) L A P -->
+            <div class="letter-tile" role="gridcell">B</div>
+            <div class="letter-tile is-green" role="gridcell">O</div>
+            <div class="letter-tile" role="gridcell">L</div>
+            <div class="letter-tile" role="gridcell">A</div>
+            <div class="letter-tile" role="gridcell">P</div>
+
+            <!-- Row 4: Q R(green) N K S -->
+            <div class="letter-tile" role="gridcell">Q</div>
+            <div class="letter-tile is-green" role="gridcell">R</div>
+            <div class="letter-tile" role="gridcell">N</div>
+            <div class="letter-tile" role="gridcell">K</div>
+            <div class="letter-tile" role="gridcell">S</div>
+
+            <!-- Row 5: V D(green) X Z Y -->
+            <div class="letter-tile" role="gridcell">V</div>
+            <div class="letter-tile is-green" role="gridcell">D</div>
+            <div class="letter-tile" role="gridcell">X</div>
+            <div class="letter-tile" role="gridcell">Z</div>
+            <div class="letter-tile" role="gridcell">Y</div>
+          </div>
+
+          <div class="puzzle-card-footer">
+            <span class="puzzle-found">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              Found: WORD, FOCUS
+            </span>
+            <span class="puzzle-progress mono">2 / 4 Words</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-lavender">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">Start sharpening your vocabulary in three straightforward steps.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="icon-box icon-purple" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="2" y1="14" x2="6" y2="14"></line>
+                <line x1="10" y1="8" x2="14" y2="8"></line>
+                <line x1="18" y1="16" x2="22" y2="16"></line>
+              </svg>
+            </span>
+            <h3 class="step-card-title">1. Choose Your Difficulty</h3>
+            <p class="step-card-desc">
+              Pick Easy, Medium, or Hard to match your vocabulary level, preferred grid dimensions, and timer pace.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon-box icon-purple" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 15 4-9 4 9"></path>
+                <path d="M6.5 12h5"></path>
+                <path d="m14 14 2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3 class="step-card-title">2. Find Hidden Words</h3>
+            <p class="step-card-desc">
+              Scan the letter grid, select tiles to form hidden words, and use smart hints whenever you need a clue.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon-box icon-purple" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </span>
+            <h3 class="step-card-title">3. Earn Points &amp; Achievements</h3>
+            <p class="step-card-desc">
+              Submit answers for speed and accuracy bonuses, unlock milestone badges, and climb the global leaderboard.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Difficulty Levels Section -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title">Difficulty Levels</h2>
+          <p class="section-subtitle">Every tier adjusts grid size, word complexity, and time limits.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Easy Tier -->
+          <article class="card tier-card">
+            <div class="tier-header">
+              <h3 class="tier-name">Easy</h3>
+              <span class="pill pill-green">Beginner</span>
+            </div>
+            <ul class="tier-list">
+              <li>
+                <svg class="tier-check-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Beginner-friendly vocabulary
+              </li>
+              <li>
+                <svg class="tier-check-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Shorter words (3&ndash;5 letters)
+              </li>
+              <li>
+                <svg class="tier-check-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Smaller 5 &times; 5 letter grid
+              </li>
+              <li>
+                <svg class="tier-check-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                More generous time limit
+              </li>
+            </ul>
+            <a href="/play" class="btn btn-success btn-block" data-play-trigger="easy">Play Easy</a>
+          </article>
+
+          <!-- Medium Tier (Highlighted) -->
+          <article class="card card-highlight tier-card">
+            <div class="tier-header">
+              <h3 class="tier-name">Medium</h3>
+              <span class="pill pill-purple">Intermediate</span>
+            </div>
+            <ul class="tier-list">
+              <li>
+                <svg class="tier-check-purple" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Moderately challenging vocabulary
+              </li>
+              <li>
+                <svg class="tier-check-purple" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Medium-length words (5&ndash;8 letters)
+              </li>
+              <li>
+                <svg class="tier-check-purple" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Medium-sized 8 &times; 8 letter grid
+              </li>
+              <li>
+                <svg class="tier-check-purple" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Balanced time limit
+              </li>
+            </ul>
+            <a href="/play" class="btn btn-primary btn-block" data-play-trigger="medium">Play Medium</a>
+          </article>
+
+          <!-- Hard Tier -->
+          <article class="card tier-card">
+            <div class="tier-header">
+              <h3 class="tier-name">Hard</h3>
+              <span class="pill pill-amber">Advanced</span>
+            </div>
+            <ul class="tier-list">
+              <li>
+                <svg class="tier-check-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Advanced vocabulary
+              </li>
+              <li>
+                <svg class="tier-check-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Longer, challenging words (7+ letters)
+              </li>
+              <li>
+                <svg class="tier-check-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Larger 10 &times; 10 letter grid
+              </li>
+              <li>
+                <svg class="tier-check-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                Shorter time limit
+              </li>
+            </ul>
+            <a href="/play" class="btn btn-navy btn-block" data-play-trigger="hard">Play Hard</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Play & Top Players Section -->
+    <section class="section section-lavender" id="leaderboard">
+      <div class="container split-why">
+        <div>
+          <h2 class="section-title">Why Play Find A Word?</h2>
+          <p class="section-subtitle">
+            Built for students, educators, and word-puzzle enthusiasts who want measurable cognitive growth.
+          </p>
+
+          <div class="why-list">
+            <div class="why-item">
+              <span class="icon-box icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </span>
+              <div>
+                <h3 class="why-item-title">Improve Vocabulary &amp; Learn New Words</h3>
+                <p class="why-item-desc">Every puzzle introduces curated terms with definitions and example sentences.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <span class="icon-box icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7Z"></path>
+                  <path d="M9 22h6"></path>
+                </svg>
+              </span>
+              <div>
+                <h3 class="why-item-title">Develop Spelling &amp; Concentration</h3>
+                <p class="why-item-desc">Pattern recognition across timed grids strengthens focus and spelling recall.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <span class="icon-box icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"></path>
+                  <path d="M11 12 5.12 2.2"></path>
+                  <path d="m13 12 5.88-9.8"></path>
+                  <path d="M8 7h8"></path>
+                  <circle cx="12" cy="17" r="5"></circle>
+                  <path d="M12 18v-2h-.5"></path>
+                </svg>
+              </span>
+              <div>
+                <h3 class="why-item-title">Challenge Yourself Daily</h3>
+                <p class="why-item-desc">Track personal bests, earn achievement badges, and compete fairly on the leaderboard.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Players Leaderboard Card -->
+        <div class="card">
+          <div class="leaderboard-header">
+            <div>
+              <h3 class="leaderboard-title">Top Players</h3>
+              <p class="leaderboard-subtitle">Live weekly rankings across all difficulty levels</p>
+            </div>
+            <a class="btn btn-soft btn-sm" href="/leaderboard">View Full Leaderboard &rarr;</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Username</th>
+                  <th class="col-right">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in top %}<tr>
+                  <td><span class="rank-num {{ 'is-first' if loop.first else ('is-top' if loop.index <= 3 else '') }}">#{{ loop.index }}</span></td>
+                  <td><span class="player-name">{{ p.username }}</span></td>
+                  <td class="score-cell">{{ p.score|num }}</td>
+                </tr>{% else %}<tr><td colspan="3">No games played yet. Be the first on the board.</td></tr>{% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
